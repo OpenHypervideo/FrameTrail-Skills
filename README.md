@@ -34,7 +34,7 @@ In Claude Code:
 
 ## FrameTrail version
 
-Built against FrameTrail `v1.5.1` (commit `d270449`, the 1.5.1 release), data format 1: the JSON Schemas at `https://frametrail.org/schemas/1/` and bundles and HTML data blocks of `formatVersion` 1. FrameTrail's readers refuse data of a newer format. `vendor.lock.json` names every file the plugin takes from FrameTrail.
+Built against FrameTrail `v1.5.4` (commit `5dce8d7`, the 1.5.4 release), data format 1: the JSON Schemas at `https://frametrail.org/schemas/1/` and bundles and HTML data blocks of `formatVersion` 1. FrameTrail's readers refuse data of a newer format. `vendor.lock.json` names every file the plugin takes from FrameTrail.
 
 ## How it stays in step with FrameTrail
 
