@@ -45,6 +45,7 @@
                     "initClosed": false,
                     "openWhenActive": true,
                     "openGap": 5,
+                    "itemShape": "circle",
                     "collectionFilter": {
                         "tags": [],
                         "types": [],
@@ -1388,8 +1389,8 @@
                         "shape": "speechBubble",
                         "direction": "downLeft",
                         "radius": 18,
-                        "background": "#ffffff",
-                        "textColor": "#14161a",
+                        "background": "theme:background",
+                        "textColor": "theme:text",
                         "padding": 16,
                         "shadow": true
                     },
