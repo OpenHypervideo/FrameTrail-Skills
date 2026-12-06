@@ -78,10 +78,13 @@ export function findRoot(target) {
 }
 
 /**
- * Why a folder belongs to a FrameTrail server, or null. The server keeps presence and locks in .collab/ and accounts with password hashes in users.json; its editors do not notice changes made behind them, and save over them.
+ * Why a folder belongs to a FrameTrail server, or null. The server keeps presence and locks in .collab/ and accounts with password hashes in users.json; its editors do not notice changes made behind them, and save over them. Accounts alone are not a server when the folder that holds the data has a NOT_A_SERVER file (sample data kept in a repository with its accounts, a backup): it sits outside the data, so a copy of the data into a server's installation leaves it behind. A .collab folder, which only a running server writes, counts all the same.
  */
+export const NOT_A_SERVER = '.frametrail-not-a-server';
+
 export function serverInstance(root) {
     if (isDir(path.join(root, '.collab'))) { return 'it has a .collab folder'; }
+    if (isFile(path.join(path.dirname(root), NOT_A_SERVER))) { return null; }
     try {
         const users = JSON.parse(fs.readFileSync(path.join(root, 'users.json'), 'utf8')).user;
         if (users && Object.values(users).some((user) => user && typeof user === 'object' && 'passwd' in user)) { return 'its users.json holds accounts with passwords'; }

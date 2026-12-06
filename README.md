@@ -17,7 +17,7 @@ Two helper scripts do what is not JSON editing, the way FrameTrail's editor does
 
 If FrameTrail has the same data open in Chrome or Edge, it notices the changes when you switch back to its tab and offers to reload; save your own edits there first.
 
-**What it works on:** a local `_data` folder, as FrameTrail edits it in Chrome or Edge without a server, and a project file (one HTML page holding a whole project). **What it refuses:** the data folder of a FrameTrail server. The server's editors would not notice changes to its files and would save over them; the plugin asks you before any such change, and Claude suggests exporting a project file instead.
+**What it works on:** a local `_data` folder, as FrameTrail edits it in Chrome or Edge without a server, and a project file (one HTML page holding a whole project). **What it refuses:** the data folder of a FrameTrail server. The server's editors would not notice changes to its files and would save over them; the plugin asks you before any such change, and Claude suggests exporting a project file instead. A folder with accounts that no server uses, such as sample data kept in a repository or a backup, would be taken for a server's too: an empty file `.frametrail-not-a-server` in the folder that holds it says otherwise. It sits outside the data, so a copy of the data into a server leaves it behind. A `.collab` folder, which only a running server writes, still counts.
 
 **Undo:** `/rewind` in Claude Code takes back Claude's file edits (not changes made by shell commands). For data you care about, keep a copy or use version control.
 

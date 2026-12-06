@@ -418,7 +418,7 @@ describe('the scripts', () => {
         assert.match(none.stderr, /^Not FrameTrail data/);
     }));
 
-    test('findRoot: a page with a data block, else the nearest _data folder; serverInstance: .collab or accounts', withScratch((s) => {
+    test('findRoot: a page with a data block, else the nearest _data folder; serverInstance: .collab, or accounts without a marker beside the folder', withScratch((s) => {
         const data = s.folder('all-types'), page = s.page('all-types');
         assert.deepEqual(Check.findRoot(path.join(data, 'hypervideos', '1', 'annotations', 'new.json')), { kind: 'folder', root: data });
         assert.deepEqual(Check.findRoot(data), { kind: 'folder', root: data });
@@ -429,8 +429,12 @@ describe('the scripts', () => {
         assert.equal(Check.serverInstance(data), null);
         fs.writeFileSync(path.join(data, 'users.json'), JSON.stringify({ 'user-increment': 1, user: { 1: { name: 'demo', passwd: 'x' } } }));
         assert.match(Check.serverInstance(data), /passwords/);
+        fs.writeFileSync(path.join(data, Check.NOT_A_SERVER), '');
+        assert.match(Check.serverInstance(data), /passwords/, 'a marker inside the data travels with a copy of it: not read');
+        fs.writeFileSync(path.join(path.dirname(data), Check.NOT_A_SERVER), '');
+        assert.equal(Check.serverInstance(data), null);
         fs.mkdirSync(path.join(data, '.collab'));
-        assert.match(Check.serverInstance(data), /\.collab/);
+        assert.match(Check.serverInstance(data), /\.collab/, 'a running server outweighs the marker');
     }));
 
     test('post, in a _data folder: the changed file\'s JSON and schema at once; nothing for valid changes and other files', withScratch((s) => {
@@ -518,6 +522,11 @@ describe('the scripts', () => {
               });
         assert.deepEqual(await Promise.all([once(), once(), once(), once()]), [0, 0, 0, 0]);
         assert.deepEqual(fs.readdirSync(path.join(s.sessions, 'parallel')), [record], 'one record, no lock left');
+
+        fs.writeFileSync(path.join(data, 'users.json'), JSON.stringify({ 'user-increment': 1, user: { 1: { name: 'demo', passwd: 'x' } } }));
+        assert.equal(s.hook('pre', edit).json.hookSpecificOutput.permissionDecision, 'ask', 'accounts');
+        fs.writeFileSync(path.join(path.dirname(data), Check.NOT_A_SERVER), '');
+        assert.deepEqual(s.hook('pre', edit), { code: 0, stdout: '', stderr: '', json: null }, 'accounts beside a marker');
 
         fs.mkdirSync(path.join(data, '.collab'));
         const ask = s.hook('pre', edit);
