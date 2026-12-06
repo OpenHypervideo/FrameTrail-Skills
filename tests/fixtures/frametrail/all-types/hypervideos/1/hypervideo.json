@@ -10,8 +10,7 @@
         "lastchanged": 1791366000000
     },
     "config": {
-        "slidingMode": "adjust",
-        "slidingTrigger": "key",
+        "openAnnotations": "dynamic",
         "autohideControls": false,
         "autoplay": true,
         "captionsVisible": true,
@@ -54,6 +53,27 @@
                     },
                     "onClickContentItem": "",
                     "filterAspect": "creatorId",
+                    "zoomControls": false
+                },
+                {
+                    "type": "Timelines",
+                    "name": "Codes",
+                    "description": "",
+                    "icon": "",
+                    "cssClass": "",
+                    "contentSize": "medium",
+                    "initClosed": false,
+                    "collectionFilter": {
+                        "tags": [
+                            "fieldsize",
+                            "mood",
+                            "remark"
+                        ],
+                        "types": [],
+                        "users": [],
+                        "text": ""
+                    },
+                    "filterAspect": "tags",
                     "zoomControls": false
                 }
             ],
@@ -273,7 +293,13 @@
                     }
                 }
             },
-            "frametrail:events": {}
+            "frametrail:events": {},
+            "frametrail:condition": {
+                "level": [
+                    "basic",
+                    null
+                ]
+            }
         },
         {
             "@context": [
@@ -426,6 +452,10 @@
                         "out": {
                             "preset": "fadeOut"
                         }
+                    },
+                    "set": {
+                        "seen-card": true,
+                        "level": null
                     }
                 }
             },
@@ -555,7 +585,10 @@
                     "zIndex": 3
                 }
             },
-            "frametrail:events": {}
+            "frametrail:events": {},
+            "frametrail:bindings": {
+                "to": "score"
+            }
         },
         {
             "@context": [
@@ -1776,6 +1809,11 @@
                 "frametrail:thumb": null,
                 "frametrail:resourceId": null,
                 "frametrail:attributes": {}
+            },
+            "frametrail:condition": {
+                "level": {
+                    "not": null
+                }
             }
         }
     ],
