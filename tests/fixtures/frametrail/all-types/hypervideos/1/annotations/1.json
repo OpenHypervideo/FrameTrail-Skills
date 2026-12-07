@@ -13,8 +13,11 @@
         "type": "Annotation",
         "frametrail:type": "Annotation",
         "frametrail:tags": [
-            "demo"
+            "demo",
+            "fieldsize-long",
+            "fieldsize-close"
         ],
+        "frametrail:tagRelation": "evolving",
         "frametrail:uri": null,
         "target": {
             "type": "Video",
@@ -34,6 +37,14 @@
             "frametrail:attributes": {
                 "text": "&lt;p&gt;An annotation with &lt;strong&gt;rich text&lt;/strong&gt;.&lt;/p&gt;"
             }
+        },
+        "frametrail:condition": {
+            "level": "advanced",
+            "seen-card": {
+                "not": [
+                    true
+                ]
+            }
         }
     },
     {
@@ -49,7 +60,11 @@
         "created": "2026-10-07T09:30:28.137Z",
         "type": "Annotation",
         "frametrail:type": "Annotation",
-        "frametrail:tags": [],
+        "frametrail:tags": [
+            "fieldsize-medium",
+            "mood-calm",
+            "mood-tense"
+        ],
         "frametrail:uri": null,
         "target": {
             "type": "Video",
@@ -150,13 +165,19 @@
                         "text": "Watch on",
                         "correct": false,
                         "action": "",
-                        "default": true
+                        "default": true,
+                        "set": {
+                            "level": "basic"
+                        }
                     },
                     {
                         "text": "Go back to the start",
                         "correct": false,
                         "action": "jumpToTime",
-                        "actionTarget": 0
+                        "actionTarget": 0,
+                        "set": {
+                            "level": "advanced"
+                        }
                     },
                     {
                         "text": "Stop here and discuss",
@@ -217,7 +238,10 @@
                 "question": "What would you ask the speaker?",
                 "onAnswered": {
                     "action": "",
-                    "feedback": "Thank you."
+                    "feedback": "Thank you.",
+                    "set": {
+                        "seen-card": true
+                    }
                 }
             }
         }
@@ -235,7 +259,11 @@
         "created": "2026-10-07T09:30:30.137Z",
         "type": "Annotation",
         "frametrail:type": "Annotation",
-        "frametrail:tags": [],
+        "frametrail:tags": [
+            "mood-calm",
+            "mood-tense"
+        ],
+        "frametrail:tagRelation": "contrasting",
         "frametrail:uri": null,
         "target": {
             "type": "Video",
@@ -272,7 +300,10 @@
         "created": "2026-10-07T09:30:31.137Z",
         "type": "Annotation",
         "frametrail:type": "Annotation",
-        "frametrail:tags": [],
+        "frametrail:tags": [
+            "fieldsize-close",
+            "remark"
+        ],
         "frametrail:uri": null,
         "target": {
             "type": "Video",

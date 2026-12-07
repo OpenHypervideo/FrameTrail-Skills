@@ -107,6 +107,7 @@ Overlay, annotation. Its src, if it has one, goes into `body.value`. Schema: [`a
 | `answers[].actionTarget` | string or number |  |  | Target of the action: a URL for openUrl (one starting with # changes the page hash), seconds of the video for jumpToTime, a hypervideo id for jumpToHypervideo. |
 | `answers[].actionTargetTime` | number or string |  |  | jumpToHypervideo only: the time in seconds to start the target hypervideo at. Empty or 0 means its start. |
 | `answers[].feedback` | string |  |  | Text shown with the result after the quiz is decided. |
+| `answers[].set` | object |  |  | multipleChoice: values this answer gives to viewer variables when it is decided, before its action happens: { "region": "north" }; null takes a value away. With phones paired it is the room's decision that sets them. |
 | `answers[].default` | boolean |  | `false` | multipleChoice: the answer decided when the votes are tied or nobody answered before the countdown ended. Without one, a tie goes to the tied answer listed first and no votes to the first answer. At most one; the first counts. |
 | `onCorrectAnswer` | object |  |  | Legacy. multipleChoice and multiSelect: what happens after a correct answer, read when no answer has an action. Replaced by the answers' actions (multiSelect: by onAnswered) on the first change in the editor. |
 | `onCorrectAnswer.showText` | string or boolean |  | `false` | Legacy. Text shown in a dialog after answering. false means none. |
@@ -123,6 +124,7 @@ Overlay, annotation. Its src, if it has one, goes into `body.value`. Schema: [`a
 | `onAnswered.actionTarget` | string or number |  |  | Target of the action: a URL for openUrl (one starting with # changes the page hash), seconds of the video for jumpToTime, a hypervideo id for jumpToHypervideo. |
 | `onAnswered.actionTargetTime` | number or string |  |  | jumpToHypervideo only: the time in seconds to start the target hypervideo at. Empty or 0 means its start. |
 | `onAnswered.feedback` | string |  |  | Text shown with the result after the quiz is decided. |
+| `onAnswered.set` | object |  |  | Values given to viewer variables when the quiz is decided, before the action happens; null takes a value away. |
 | `ratingScale` | integer | 2–10 | `5` | rating: number of steps. |
 | `countdown` | number | ≥ 0 | `0` | Seconds the viewers have to answer, where several answer: on paired phones (an overlay too, while phones are paired) and in an annotation shown at the player. When they are up the quiz is decided with the answers given (none: the default answer). 0 means no time limit: the quiz is decided when everyone answering has answered. |
 
@@ -135,11 +137,12 @@ Overlay. It has no src. Schema: [`attributes/hotspot.schema.json`](https://githu
 | Attribute | Type | Values | Default | Description |
 |-----------|------|--------|---------|-------------|
 | `shape` | string | `circle`, `rectangle`, `rounded`, `arrow`, `underline`, `freeform` | `circle` | The shape. |
-| `color` | string |  | `#0096ff` | CSS colour of the outline (of the line for arrow and underline), of the pulse and of the glow around the outline. Or a theme colour: theme:accent (the theme's own colour), theme:background (the theme's ground, which is also the colour of text on its own colour) or theme:text (its body text), drawn as the instance's theme has it, so it changes with the theme. Versions up to v1.5.1 do not know theme colours and draw one as no colour or a default. New hotspots take theme:accent; a missing colour is #0096ff. |
+| `color` | string |  | `#0096ff` | CSS colour of the outline (of the line for arrow and underline), of the pulse, of the glow around the outline and of the blink of a hotspot without a fill. Or a theme colour: theme:accent (the theme's own colour), theme:background (the theme's ground, which is also the colour of text on its own colour) or theme:text (its body text), drawn as the instance's theme has it, so it changes with the theme. Versions up to v1.5.1 do not know theme colours and draw one as no colour or a default. New hotspots take theme:accent; a missing colour is #0096ff. |
 | `borderWidth` | number | 0–40 | `5` | Outline or line width in pixels. 0 means no outline. |
 | `borderRadius` | number | ≥ 0 | `10` | rounded only: corner radius in pixels. |
-| `backgroundColor` | string |  | `""` | CSS fill colour of the closed shapes (not drawn for arrow and underline). Empty means no fill. Where pulse is missing, a fill hides the pulse ring. Or a theme colour (see color). |
-| `pulse` | boolean |  |  | Closed shapes: show the pulse ring, an expanding ring in the outline colour. Missing means on unless the hotspot has a fill (hotspots made before the switch). Arrow and underline never pulse. |
+| `backgroundColor` | string |  | `""` | CSS fill colour of the closed shapes (not drawn for arrow and underline). Empty means no fill. Where pulse is missing, a fill hides the pulse ring. A blinking hotspot with a fill dims it and brings it back. Or a theme colour (see color). |
+| `pulse` | boolean |  |  | Closed shapes: show the pulse ring, a thin ring in the outline colour that spreads a few pixels beyond the shape and fades, again and again. Missing means on unless the hotspot has a fill (hotspots made before the switch). Arrow and underline never pulse. |
+| `blink` | boolean |  | `false` | Closed shapes: the shape's area fades to the outline colour at 30 % (the tint it takes on hover) and back, again and again; a hotspot with a fill dims its fill instead. It stops while the pointer is on the hotspot. Arrow and underline never blink. Versions up to v1.5.6 do not blink. |
 | `text` | string |  | `""` | Label inside the hotspot, plain text. Not drawn for arrow and underline. |
 | `textColor` | string |  | `#ffffff` | CSS colour of the label. Or a theme colour (see color). |
 | `direction` | string | `right`, `left`, `up`, `down`, `upRight`, `upLeft`, `downRight`, `downLeft` | `right` | arrow only: where the arrow points. |
@@ -153,6 +156,7 @@ Overlay. It has no src. Schema: [`attributes/hotspot.schema.json`](https://githu
 | `action` | string | `""`, `openUrl`, `jumpToTime`, `jumpToHypervideo` |  | What a click does. Empty means nothing (custom code goes into the overlay's onClick event). |
 | `actionTarget` | string or number |  |  | Target of the action: a URL for openUrl (one starting with # changes the page hash), seconds of the video for jumpToTime, a hypervideo id for jumpToHypervideo. |
 | `actionTargetTime` | number or string |  |  | jumpToHypervideo only: the time in seconds to start the target hypervideo at. Empty or 0 means its start. |
+| `set` | object |  |  | Values a click gives to viewer variables, before the action happens: { "region": "north" }; null takes a value away. |
 
 ### `cursor`
 
