@@ -16,6 +16,7 @@
         "plugin/vendor/frametrail/serialization/FrameTrailKeyframes.js": "1f2761b65c98b3e0a5b74c754a6270059551d6b1e25ab61b48f2753362be5901",
         "plugin/vendor/frametrail/serialization/FrameTrailLint.js": "555a17308b65753effc5d031d8907b20578ead3aab3fd134bf484953b05aea20",
         "plugin/vendor/frametrail/serialization/FrameTrailSerializer.js": "7c90bb40ef78d2d7e2e29894dfa222bdc88f020f65db40649c2d8a9d2775dc4d",
+        "plugin/vendor/frametrail/variables/FrameTrailVariables.js": "eb86cd7fd2848072a6fca96c9529f1060a25b4b1136d9bb77f7aa4aec5baf698",
         "tests/fixtures/frametrail-bundles/lecture.json": "8c129703bc77a5210e180819e2df3825f157a2da4b96936996bb27dd1f292dd9",
         "tests/fixtures/frametrail-bundles/legacy.json": "d8ab60ec2f51a934e0933edfdba21f048b1af34f80de545ca069a8963886a81e",
         "tests/fixtures/frametrail-bundles/project.json": "c56be11d2600386abc4c29da419b5571b65ae02940ef8ab1392d123dacf68825",

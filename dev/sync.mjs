@@ -9,7 +9,7 @@
  *
  * What is copied (VENDORED below), keeping FrameTrail's relative layout where the scripts require each other:
  *
- * - src/_shared/frametrail-core/serialization/*.js, schema/*.js → plugin/vendor/frametrail/, with LICENSE.md, THIRD-PARTY-NOTICES.md and a package.json that makes Node read the scripts as CommonJS and names the FrameTrail release they are based on (frametrailRelease: the latest tag at the commit, without its "v"; the library a new project file loads from jsDelivr);
+ * - src/_shared/frametrail-core/serialization/*.js, variables/*.js, schema/*.js → plugin/vendor/frametrail/, with LICENSE.md, THIRD-PARTY-NOTICES.md and a package.json that makes Node read the scripts as CommonJS and names the FrameTrail release they are based on (frametrailRelease: the latest tag at the commit, without its "v"; the library a new project file loads from jsDelivr);
  * - docs/DATA-MODEL.md, HTML-FORMAT.md, TYPES.md → plugin/skills/frametrail-hypervideo/references/frametrail/, links to each other kept, links to the rest of FrameTrail pointed at its repository;
  * - tests/fixtures/data/<name>/ → tests/fixtures/frametrail/<name>/;
  * - tests/fixtures/lint/data/*.json (data sets as bundles: the lecture, a project, legacy forms) → tests/fixtures/frametrail-bundles/, which the evaluation's workspaces are made from.
@@ -36,6 +36,7 @@ const REPOSITORY = 'https://github.com/OpenHypervideo/FrameTrail';
 // The scripts, as FrameTrail has them below src/_shared/frametrail-core/.
 const SCRIPTS = [
     'serialization/FrameTrailKeyframes.js',
+    'variables/FrameTrailVariables.js',
     'serialization/FrameTrailSerializer.js',
     'serialization/FrameTrailHTMLFormat.js',
     'serialization/FrameTrailLint.js',
